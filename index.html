@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth selection:bg-emerald-800 selection:text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Abubakar & Miba</title>
+    <meta name="description" content="You are cordially invited to the wedding celebration of Abubakar and Miba.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;800&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for elegant line icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS (CDN with Configuration) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                        'cinzel': ['Cinzel', 'serif'],
+                        'arabic': ['Amiri', 'serif'],
+                        'script': ['"Great Vibes"', 'cursive'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#f2fdf7',
+                            100: '#e1faeb',
+                            200: '#c3f3d7',
+                            300: '#94e6bf',
+                            400: '#5cd2a1',
+                            500: '#34b984',
+                            600: '#239569',
+                            700: '#1e7755',
+                            800: '#1b5f45', // Primary Deep Green
+                            900: '#174e3a', // Darker Green
+                            950: '#0d2c22',
+                        },
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308', // Accent Gold
+                            600: '#CA8A04',
+                        },
+                        sand: {
+                            50: '#FAFAF9',
+                            100: '#F5F5F4',
+                            200: '#E7E5E4',
+                        }
+                    },
+                    backgroundImage: {
+                        'islamic-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231b5f45' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 15s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-sand-50 text-emerald-950 overflow-x-hidden antialiased relative">
+
+    <!-- Ambient Background Pattern -->
+    <div class="fixed inset-0 pointer-events-none bg-islamic-pattern z-0 mix-blend-multiply"></div>
+    <div class="fixed inset-0 pointer-events-none bg-gradient-radial from-transparent via-sand-50/50 to-sand-100 z-0"></div>
+
+    <!-- Navigation (Glassmorphism) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-cinzel text-xl md:text-2xl font-bold tracking-widest text-emerald-900">A <span class="text-gold-500 font-serif italic">&</span> M</a>
+            <div class="hidden lg:flex space-x-7 font-sans text-xs tracking-widest uppercase font-medium text-emerald-800">
+                <a href="#couple" class="hover:text-gold-500 transition-colors duration-300">Couple</a>
+                <a href="#events" class="hover:text-gold-500 transition-colors duration-300">Events</a>
+                <a href="#timeline" class="hover:text-gold-500 transition-colors duration-300">Timeline</a>
+                <a href="#venues" class="hover:text-gold-500 transition-colors duration-300">Venues</a>
+                <a href="#gallery" class="hover:text-gold-500 transition-colors duration-300">Gallery</a>
+                <a href="#family" class="hover:text-gold-500 transition-colors duration-300">Family</a>
+                <a href="#blessings" class="hover:text-gold-500 transition-colors duration-300">Blessings</a>
+                <a href="#faq" class="hover:text-gold-500 transition-colors duration-300">FAQ</a>
+                <a href="#rsvp" class="hover:text-gold-500 transition-colors duration-300">RSVP</a>
+            </div>
+            <button id="menuBtn" type="button" class="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-white/60 backdrop-blur border border-emerald-900/10 text-emerald-900 hover:bg-white transition" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="ph ph-list text-2xl" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden mx-auto max-w-7xl px-6 mt-2 pb-2">
+            <div class="bg-white/90 backdrop-blur-md border border-emerald-900/10 rounded-2xl shadow-xl shadow-emerald-900/5 overflow-hidden">
+                <ul class="flex flex-col divide-y divide-emerald-900/10">
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#couple">The Couple</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#events">Events</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#timeline">Timeline</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#venues">Venues</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#gallery">Gallery</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#family">Family</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#blessings">Blessings</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-semibold text-emerald-900 hover:bg-emerald-50 hover:text-gold-600 transition-colors" href="#faq">FAQ</a></li>
+                    <li><a class="block px-5 py-3 font-sans text-xs tracking-[0.25em] uppercase font-bold text-gold-600 hover:bg-gold-50 transition-colors" href="#rsvp">RSVP</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden z-10">
+        <!-- Abstract Hero Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" alt="Elegant Floral Background" class="w-full h-full object-cover opacity-20 filter blur-sm scale-105 transition-transform duration-[20s] ease-out hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/10 via-sand-50/80 to-sand-50"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+            <!-- Bismillah -->
+            <div class="mb-8 reveal-up opacity-0 translate-y-8 transition-all duration-1000 ease-out">
+                <p class="font-arabic text-3xl md:text-5xl text-emerald-800 font-normal leading-relaxed">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                <p class="text-xs md:text-sm tracking-[0.3em] uppercase text-emerald-600/80 mt-4 font-medium">In the name of Allah, the Most Gracious, the Most Merciful</p>
+            </div>
+
+            <!-- Pre-title -->
+            <p class="font-sans text-sm md:text-base tracking-[0.4em] uppercase text-emerald-700 mb-6 reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000 ease-out">Together with their families</p>
+
+            <!-- Names -->
+            <h1 class="font-serif text-5xl md:text-8xl lg:text-9xl font-normal text-emerald-900 mb-4 tracking-tight leading-none reveal-up delay-300 opacity-0 translate-y-12 transition-all duration-1000 ease-out drop-shadow-sm">
+                Abubakkar Siddique
+                <br>
+                <span class="font-serif italic text-gold-500 text-5xl md:text-7xl lg:text-8xl my-2 block"> & </span>
+                Misba
+            </h1>
+
+            <!-- Invitation Text -->
+            <p class="font-serif text-xl md:text-2xl text-emerald-800/80 italic mt-8 mb-12 reveal-up delay-500 opacity-0 translate-y-8 transition-all duration-1000 ease-out">
+                Joyfully invite you to celebrate our union
+            </p>
+
+            <!-- Date -->
+            <div class="inline-block relative reveal-up delay-700 opacity-0 scale-95 transition-all duration-1000 ease-out">
+                <div class="absolute inset-0 border border-gold-400/30 transform rotate-3 scale-110"></div>
+                <div class="bg-white/40 backdrop-blur-sm border border-emerald-900/10 px-10 py-6 text-center">
+                    <p class="font-cinzel text-xl md:text-3xl font-bold tracking-[0.2em] text-emerald-900">19 SEPTEMBER 2026</p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce reveal-up delay-1000 opacity-0 transition-all duration-1000 ease-out">
+                <p class="text-xs uppercase tracking-[0.2em] text-emerald-700 mb-2 font-semibold">Scroll</p>
+                <i class="ph ph-arrow-down text-emerald-700 text-xl"></i>
+            </div>
+        </div>
+        
+        <!-- Floating Elements (Ornamental) -->
+        <div class="absolute top-1/4 left-10 text-gold-500/20 text-6xl animate-float pointer-events-none hidden md:block">
+            <i class="ph-fill ph-star-four"></i>
+        </div>
+        <div class="absolute bottom-1/4 right-10 text-gold-500/20 text-4xl animate-float pointer-events-none hidden md:block" style="animation-delay: 2s;">
+            <i class="ph-fill ph-sparkle"></i>
+        </div>
+    </section>
+
+    <!-- Quranic Verse / Blessing -->
+    <section class="py-24 bg-emerald-900 relative z-10 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <i class="ph-fill ph-quotes text-4xl text-gold-500/50 mb-6 mx-auto block reveal-up opacity-0 translate-y-8 transition-all duration-1000"></i>
+            <p class="font-arabic text-2xl md:text-4xl text-emerald-50 leading-loose mb-6 reveal-up delay-100 opacity-0 translate-y-8 transition-all duration-1000">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+            <p class="font-serif text-lg md:text-2xl text-sand-100/90 italic leading-relaxed reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000">
+                "And among His signs is this, that He created for you mates from among yourselves, that ye may dwell in tranquility with them, and He has put love and mercy between your (hearts)."
+            </p>
+            <p class="font-sans text-sm tracking-[0.2em] text-gold-400 mt-6 uppercase reveal-up delay-300 opacity-0 translate-y-8 transition-all duration-1000">— Surah Ar-Rum [30:21] —</p>
+        </div>
+    </section>
+
+    <!-- The Couple Section -->
+    <section id="couple" class="py-32 relative z-10 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <p class="font-sans text-sm tracking-[0.3em] uppercase text-emerald-600 mb-2 font-semibold">The Bride & Groom</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-emerald-900">Two Souls, One Path</h2>
+                <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
+                
+                <!-- Groom -->
+                <div class="flex flex-col items-center text-center reveal-up opacity-0 translate-y-12 transition-all duration-1000">
+                    
+                    <h3 class="font-serif text-3xl md:text-4xl text-emerald-900 mb-2">Abubakkar Siddique</h3>
+                    <p class="font-sans text-sm uppercase tracking-[0.2em] text-gold-600 mb-4 font-semibold">The Groom</p>
+                    <p class="font-sans text-emerald-800/70 max-w-sm mx-auto leading-relaxed">Son of Shabeer Ahmed & Nazeema. A journey of love and faith begins here.</p>
+                </div>
+
+                <!-- Bride -->
+                <div class="flex flex-col items-center text-center reveal-up delay-200 opacity-0 translate-y-12 transition-all duration-1000">
+                    
+                    <h3 class="font-serif text-3xl md:text-4xl text-emerald-900 mb-2">Misba</h3>
+                    <p class="font-sans text-sm uppercase tracking-[0.2em] text-gold-600 mb-4 font-semibold">The Bride</p>
+                    <p class="font-sans text-emerald-800/70 max-w-sm mx-auto leading-relaxed">Daughter of Irfan & Parveen. Embarking on a beautiful new chapter.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section (Neomorphism / Glassmorphism hybrid) -->
+    <section class="py-20 relative z-10">
+        <div class="absolute inset-0 bg-emerald-900/5"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="bg-white/60 backdrop-blur-lg border border-white/50 rounded-3xl p-10 md:p-16 shadow-2xl shadow-emerald-900/5 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <div class="text-center mb-10">
+                    <h2 class="font-serif text-2xl md:text-4xl text-emerald-900 mb-2">Awaiting the Big Day</h2>
+                    <p class="font-sans text-sm tracking-[0.1em] text-emerald-700">19 September 2026</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 md:gap-12" id="countdown">
+                    <!-- Days -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shadow-[inset_0_-2px_10px_rgba(0,0,0,0.05),0_10px_20px_rgba(27,95,69,0.05)] border border-emerald-50 mb-3">
+                            <span id="days" class="font-cinzel text-3xl md:text-5xl font-bold text-emerald-800">00</span>
+                        </div>
+                        <span class="font-sans text-xs uppercase tracking-[0.2em] text-emerald-600 font-semibold">Days</span>
+                    </div>
+                    <!-- Hours -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shadow-[inset_0_-2px_10px_rgba(0,0,0,0.05),0_10px_20px_rgba(27,95,69,0.05)] border border-emerald-50 mb-3">
+                            <span id="hours" class="font-cinzel text-3xl md:text-5xl font-bold text-emerald-800">00</span>
+                        </div>
+                        <span class="font-sans text-xs uppercase tracking-[0.2em] text-emerald-600 font-semibold">Hours</span>
+                    </div>
+                    <!-- Minutes -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shadow-[inset_0_-2px_10px_rgba(0,0,0,0.05),0_10px_20px_rgba(27,95,69,0.05)] border border-emerald-50 mb-3">
+                            <span id="minutes" class="font-cinzel text-3xl md:text-5xl font-bold text-emerald-800">00</span>
+                        </div>
+                        <span class="font-sans text-xs uppercase tracking-[0.2em] text-emerald-600 font-semibold">Mins</span>
+                    </div>
+                    <!-- Seconds -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-emerald-800 rounded-2xl flex items-center justify-center shadow-[0_10px_20px_rgba(27,95,69,0.2)] border border-emerald-700 mb-3">
+                            <span id="seconds" class="font-cinzel text-3xl md:text-5xl font-bold text-white">00</span>
+                        </div>
+                        <span class="font-sans text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-32 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-24 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <p class="font-sans text-sm tracking-[0.3em] uppercase text-emerald-600 mb-2 font-semibold">Ceremonies</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-emerald-900">Wedding Events</h2>
+                <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Center Line for Desktop Timeline -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-emerald-900/20"></div>
+
+                <div class="space-y-24 md:space-y-0">
+                    
+                    <!-- Nikah Event -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between w-full reveal-up opacity-0 translate-y-12 transition-all duration-1000">
+                        <!-- Desktop Empty Space -->
+                        <div class="hidden md:block w-5/12"></div>
+                        
+                        <!-- Timeline Dot -->
+                        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-white border-4 border-emerald-800 rounded-full items-center justify-center z-10 shadow-lg shadow-emerald-900/20">
+                            <i class="ph-fill ph-hands-praying text-emerald-800"></i>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="w-full md:w-5/12">
+                            <div class="bg-white rounded-tr-3xl rounded-bl-3xl border border-emerald-50 p-8 md:p-12 shadow-[0_20px_50px_rgba(27,95,69,0.05)] hover:shadow-[0_20px_50px_rgba(27,95,69,0.1)] transition-shadow duration-500 relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-10 transition-transform duration-500 group-hover:scale-110"></div>
+                                
+                                <div class="flex items-center gap-4 mb-6">
+                                    <h3 class="font-serif text-3xl text-emerald-900">The Nikah</h3>
+                                    <span class="px-3 py-1 bg-gold-100 text-gold-700 font-sans text-xs uppercase tracking-wider rounded-full font-semibold">15 Aug</span>
+                                </div>
+                                
+                                <p class="font-sans text-emerald-700/80 mb-8 leading-relaxed">The sacred Islamic marriage ceremony where we sign the contract and unite our lives under the blessings of the Almighty.</p>
+                                
+                                <div class="space-y-4 font-sans text-sm text-emerald-900">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-clock text-gold-500 text-xl"></i>
+                                        <span>10:00 AM - 1:00 PM</span>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="ph ph-map-pin text-gold-500 text-xl mt-0.5"></i>
+                                        <div>
+                                            <span class="font-semibold block text-base">Z.N Function Hall</span>
+                                            <span class="text-emerald-700/70">Eidgah, Kadarenahalli, Bengaluru,</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://maps.app.goo.gl/R2yDKaKpWieVHR7X8" class="inline-flex items-center gap-2 mt-8 text-sm font-sans font-semibold uppercase tracking-wider text-emerald-800 hover:text-gold-600 transition-colors">
+                                    View on Map <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Valima Event -->
+                    <div class="relative flex flex-col md:flex-row-reverse items-center justify-between w-full mt-12 md:-mt-12 reveal-up delay-200 opacity-0 translate-y-12 transition-all duration-1000">
+                        <!-- Desktop Empty Space -->
+                        <div class="hidden md:block w-5/12"></div>
+                        
+                        <!-- Timeline Dot -->
+                        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-white border-4 border-gold-500 rounded-full items-center justify-center z-10 shadow-lg shadow-gold-500/20">
+                            <i class="ph-fill ph-cheers text-gold-600"></i>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="w-full md:w-5/12">
+                            <div class="bg-emerald-900 rounded-tl-3xl rounded-br-3xl border border-emerald-800 p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-shadow duration-500 relative overflow-hidden group text-white">
+                                <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-800 rounded-br-full -z-10 transition-transform duration-500 group-hover:scale-110"></div>
+                                
+                                <div class="flex items-center gap-4 mb-6">
+                                    <h3 class="font-serif text-3xl text-sand-50">The Valima</h3>
+                                    <span class="px-3 py-1 bg-emerald-800 text-gold-400 font-sans text-xs uppercase tracking-wider rounded-full font-semibold border border-gold-500/30">16 Aug</span>
+                                </div>
+                                
+                                <p class="font-sans text-sand-100/70 mb-8 leading-relaxed">Join us for a grand wedding reception feast to celebrate our marriage and share our joy with family and friends.</p>
+                                
+                                <div class="space-y-4 font-sans text-sm text-sand-50">
+                                    <div class="flex items-center gap-3">
+                                        <i class="ph ph-clock text-gold-400 text-xl"></i>
+                                        <span>7:00 PM Onwards</span>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="ph ph-map-pin text-gold-400 text-xl mt-0.5"></i>
+                                        <div>
+                                            <span class="font-semibold block text-base text-gold-300">B.A.K Palace Wedding Hall</span>
+                                            <span class="text-sand-100/70">Bannerghatta Road, Bangalore</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://maps.app.goo.gl/mpwJjzVkxrHWBzph7" class="inline-flex items-center gap-2 mt-8 text-sm font-sans font-semibold uppercase tracking-wider text-gold-400 hover:text-white transition-colors">
+                                    View on Map <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Moments) -->
+    <section id="gallery" class="py-32 relative z-10 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <div class="max-w-2xl">
+                    <p class="font-sans text-sm tracking-[0.3em] uppercase text-emerald-600 mb-2 font-semibold">Moments</p>
+                    <h2 class="font-serif text-4xl md:text-6xl text-emerald-900">A few <em class="text-gold-500 not-italic">frames,</em> a thousand feelings.</h2>
+                    <div class="w-24 h-px bg-gold-400 mt-6"></div>
+                </div>
+                <p class="font-sans text-emerald-700/70 max-w-md">A glimpse into the journey — quiet glances, shared laughs, and a love story told one memory at a time.</p>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 sm:gap-5">
+                <!-- Large card -->
+                <div class="col-span-12 sm:col-span-6 lg:col-span-5 row-span-2 relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-emerald-900/5 aspect-[4/5] sm:aspect-auto min-h-[420px] reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-100 via-emerald-50 to-gold-100"></div>
+                    <div class="absolute inset-0 bg-islamic-pattern opacity-30"></div>
+                    <div class="absolute inset-0 grid place-items-center">
+                        <div class="text-center px-6">
+                            <div class="font-script text-6xl md:text-7xl text-emerald-900/90">Together</div>
+                            <div class="mt-3 w-12 h-px bg-gold-500 mx-auto"></div>
+                            <div class="mt-3 font-serif italic text-emerald-800 text-xs tracking-[0.3em] uppercase">Forever Begins</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abubakar -->
+                <div class="col-span-6 sm:col-span-3 lg:col-span-3 relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-emerald-900/5 aspect-square reveal-up delay-100 opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold-100 to-emerald-50"></div>
+                    <div class="absolute inset-0 bg-islamic-pattern opacity-25"></div>
+                    <div class="absolute inset-0 grid place-items-center">
+                        <div class="text-center">
+                            <div class="font-script text-5xl text-emerald-900/80">Abubakkar</div>
+                            <div class="mt-2 font-serif italic text-emerald-700 text-[10px] tracking-[0.3em] uppercase">The Groom</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Miba -->
+                <div class="col-span-6 sm:col-span-3 lg:col-span-4 relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-emerald-900/5 aspect-square reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-100 to-stone-100"></div>
+                    <div class="absolute inset-0 bg-islamic-pattern opacity-25"></div>
+                    <div class="absolute inset-0 grid place-items-center">
+                        <div class="text-center">
+                            <div class="font-script text-5xl text-emerald-900/80">Misba</div>
+                            <div class="mt-2 font-serif italic text-emerald-700 text-[10px] tracking-[0.3em] uppercase">The Bride</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote card -->
+                <div class="col-span-6 sm:col-span-3 lg:col-span-4 relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-emerald-900/5 aspect-square reveal-up delay-100 opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-br from-stone-100 to-emerald-50"></div>
+                    <div class="absolute inset-0 grid place-items-center p-6">
+                        <p class="font-serif italic text-emerald-800 text-center text-pretty leading-relaxed">"And He found you lost and guided you."</p>
+                    </div>
+                </div>
+
+                <!-- Love card -->
+                <div class="col-span-6 sm:col-span-3 lg:col-span-3 relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-emerald-900/5 aspect-square reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold-50 to-emerald-50"></div>
+                    <div class="absolute inset-0 grid place-items-center">
+                        <div class="text-center">
+                            <div class="font-arabic text-3xl text-emerald-900/80">حُب</div>
+                            <div class="mt-2 w-8 h-px bg-gold-500 mx-auto"></div>
+                            <div class="mt-2 font-serif italic text-emerald-800 text-[10px] tracking-[0.3em] uppercase"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Section -->
+    <section id="family" class="py-32 relative z-10 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <p class="font-sans text-sm tracking-[0.3em] uppercase text-emerald-600 mb-2 font-semibold">With Gratitude</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-emerald-900">Our beloved <em class="text-gold-500 not-italic">families.</em></h2>
+                <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
+                <p class="font-sans text-emerald-700/70 mt-6">A union made possible by the love, prayers, and wisdom of those who raised us.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-10">
+                <!-- Groom's Family -->
+                <div class="relative rounded-3xl overflow-hidden bg-white/80 backdrop-blur-md border border-emerald-900/10 p-8 md:p-10 shadow-xl shadow-emerald-900/5 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-emerald-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-5">
+                            <span class="w-12 h-12 rounded-full bg-emerald-800 text-sand-50 grid place-items-center font-serif text-xl shadow-md">G</span>
+                            <h3 class="font-serif text-2xl text-emerald-900">Groom's Family</h3>
+                        </div>
+                        <p class="font-sans text-emerald-700/80 leading-relaxed">Raised with faith, humility, and quiet strength — the family of the bridegroom.</p>
+                        <ul class="mt-6 space-y-3 text-sm">
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-50/60 border border-emerald-900/5 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-500 text-lg"></i>
+                                <span class="font-serif text-emerald-900">Father · Mr. Shabeer Ahmed</span>
+                            </li>
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-50/60 border border-emerald-900/5 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-500 text-lg"></i>
+                                <span class="font-serif text-emerald-900">Mother · Mrs. Nazeema</span>
+                            </li>
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-50/60 border border-emerald-900/5 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-500 text-lg"></i>
+                                <span class="font-serif text-emerald-900">Siblings &amp; Elders of the House</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bride's Family -->
+                <div class="relative rounded-3xl overflow-hidden bg-emerald-900 border border-emerald-800 p-8 md:p-10 shadow-xl shadow-emerald-900/20 reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000 text-white">
+                    <div class="absolute top-0 left-0 w-40 h-40 bg-emerald-800 rounded-br-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-5">
+                            <span class="w-12 h-12 rounded-full bg-gold-500 text-emerald-950 grid place-items-center font-serif text-xl shadow-md">B</span>
+                            <h3 class="font-serif text-2xl text-sand-50">Bride's Family</h3>
+                        </div>
+                        <p class="font-sans text-sand-100/70 leading-relaxed">A home filled with warmth, prayer, and kindness — the family of the bride.</p>
+                        <ul class="mt-6 space-y-3 text-sm">
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-800/60 border border-gold-500/20 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-400 text-lg"></i>
+                                <span class="font-serif text-sand-50">Father · Mr. Irfan</span>
+                            </li>
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-800/60 border border-gold-500/20 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-400 text-lg"></i>
+                                <span class="font-serif text-sand-50">Mother · Mrs. Parveen</span>
+                            </li>
+                            <li class="flex items-center gap-3 rounded-2xl bg-emerald-800/60 border border-gold-500/20 px-4 py-3">
+                                <i class="ph-fill ph-star-four text-gold-400 text-lg"></i>
+                                <span class="font-serif text-sand-50">Siblings &amp; Elders of the House</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blessings Section (Duas & Blessings Wall) -->
+    <section id="blessings" class="py-32 relative z-10 bg-sand-50 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="relative rounded-[2.5rem] overflow-hidden bg-white/80 backdrop-blur-md border border-emerald-900/10 shadow-2xl shadow-emerald-900/5">
+                <div class="absolute inset-0 opacity-50 bg-islamic-pattern"></div>
+                <div class="relative grid lg:grid-cols-12 gap-10 px-6 sm:px-12 lg:px-16 py-16 md:py-20">
+                    <div class="lg:col-span-5 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                        <p class="font-sans text-sm tracking-[0.3em] uppercase text-emerald-600 mb-2 font-semibold">Duas &amp; Blessings</p>
+                        <h2 class="font-serif text-4xl md:text-5xl text-emerald-900 mt-4 leading-tight">Leave a prayer, <em class="text-gold-500 not-italic">leave a memory.</em></h2>
+                        <div class="w-20 h-px bg-gold-400 mt-5"></div>
+                        <p class="font-sans text-emerald-700/80 mt-6 leading-relaxed">
+                            A small space for a big heart. Write your blessings, share a memory, or simply say <em>Mabrook</em> — it means the world to us.
+                        </p>
+                        <div class="mt-8 hidden lg:flex items-center gap-3 text-sm text-emerald-700/70">
+                            <i class="ph-fill ph-heart text-gold-500 text-2xl"></i>
+                            <span>Your messages will appear in the live wall below.</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000">
+                        <form id="blessForm" class="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-lg shadow-emerald-900/5 space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-sans text-xs uppercase tracking-widest text-emerald-700 mb-2 font-semibold">Your Name</label>
+                                    <input type="text" placeholder="e.g. Amina" class="w-full bg-sand-50 border-b border-emerald-900/20 focus:border-gold-500 py-3 text-emerald-900 font-sans outline-none transition-colors placeholder:text-emerald-900/30" required>
+                                </div>
+                                <div>
+                                    <label class="block font-sans text-xs uppercase tracking-widest text-emerald-700 mb-2 font-semibold">Relation</label>
+                                    <input type="text" placeholder="e.g. Family, Friend" class="w-full bg-sand-50 border-b border-emerald-900/20 focus:border-gold-500 py-3 text-emerald-900 font-sans outline-none transition-colors placeholder:text-emerald-900/30">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-sans text-xs uppercase tracking-widest text-emerald-700 mb-2 font-semibold">Your Blessing</label>
+                                <textarea rows="4" placeholder="May Allah bless your union with barakah, love, and mercy…" class="w-full bg-sand-50 border-b border-emerald-900/20 focus:border-gold-500 py-3 text-emerald-900 font-sans outline-none transition-colors placeholder:text-emerald-900/30 resize-none" required></textarea>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 flex-wrap pt-2">
+                                <p class="text-xs text-emerald-700/60">Your message will appear in the live wall below.</p>
+                                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-emerald-900 text-sand-50 px-6 py-3 text-sm font-sans font-semibold uppercase tracking-wider shadow-md hover:bg-emerald-800 transition-all">
+                                    Send Blessing
+                                    <i class="ph ph-paper-plane-tilt"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="blessWall" class="mt-6 grid sm:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="py-32 relative z-10 bg-emerald-950 text-sand-50 overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.1)_0,transparent_50%)]"></div>
+        </div>
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-up opacity-0 translate-y-8 transition-all duration-1000">
+                <i class="ph-light ph-envelope-open text-5xl text-gold-500 mb-4 inline-block"></i>
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">An Invitation from Our Hearts</h2>
+                <p class="font-sans text-sand-200/70">We would be honored to have your presence as we celebrate the beginning of our new journey together.</p>
+            </div>
+            <div class="bg-white/5 backdrop-blur-xl text-center border border-white/10 p-8 md:p-12 rounded-3xl reveal-up delay-200 opacity-0 translate-y-8 transition-all duration-1000">
+                We would be truly honored to have you join us as we begin this beautiful new chapter together. Your name is already written in our hearts, and your presence will make our celebration even more meaningful. We humbly request the pleasure of your company and prayers on this special occasion.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 py-16 border-t border-gold-500/20 text-center relative z-10 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.15)_0,transparent_50%)]"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="font-script text-6xl md:text-7xl text-gold-400 leading-none">A &amp; M</div>
+            <p class="font-sans text-xs tracking-[0.3em] text-gold-400 mt-3 uppercase font-semibold">Forever · 19 · 09 · 2026</p>
+            <h2 class="font-serif text-3xl md:text-4xl text-sand-50 mt-8 leading-tight">With love, gratitude, and a thousand duas — <em class="text-gold-400 not-italic">we await you.</em></h2>
+
+            <div class="mt-10 grid sm:grid-cols-3 gap-3 text-sm">
+                <div class="rounded-2xl bg-white/5 border border-white/10 px-4 py-4 backdrop-blur-sm">
+                    <div class="text-[10px] uppercase tracking-[0.3em] text-gold-400 font-semibold">Nikah</div>
+                    <div class="mt-2 font-serif text-sand-50">Z.N Function Hall</div>
+                    <div class="text-xs text-sand-200/60 mt-1">7:00 PM Onwards</div>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 px-4 py-4 backdrop-blur-sm">
+                    <div class="text-[10px] uppercase tracking-[0.3em] text-gold-400 font-semibold">Valima</div>
+                    <div class="mt-2 font-serif text-sand-50">B.A.K Palace Wedding Hall</div>
+                    <div class="text-xs text-sand-200/60 mt-1">9:00 PM Onwards</div>
+                </div>
+            </div>
+
+            <p class="font-arabic text-xl text-gold-400/90 mt-12">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+            
+            <div class="mt-8 flex items-center justify-center gap-3 text-emerald-100/40 text-xs">
+                <span class="w-10 h-px bg-emerald-100/30"></span>
+                <span class="uppercase tracking-[0.2em]">© Abubakar &amp; Mibsa · Crafted with love, 2026</span>
+                <span class="w-10 h-px bg-emerald-100/30"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // --- Scroll Reveal Animation Logic (Intersection Observer) ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove initial states to trigger Tailwind transitions
+                        entry.target.classList.remove('opacity-0', 'translate-y-8', 'translate-y-12', 'scale-95', '-translate-x-12', 'translate-x-12');
+                        entry.target.classList.add('opacity-100', 'translate-y-0', 'scale-100', 'translate-x-0');
+                        // Unobserve after animating
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+            revealElements.forEach(el => observer.observe(el));
+
+
+            // --- Navbar Background on Scroll ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white/80', 'shadow-sm');
+                    navbar.classList.remove('bg-white/10', 'border-white/20');
+                } else {
+                    navbar.classList.remove('bg-white/80', 'shadow-sm');
+                    navbar.classList.add('bg-white/10', 'border-white/20');
+                }
+            });
+
+
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            if (menuBtn && mobileMenu) {
+                const closeMenu = () => {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    if (menuIcon) {
+                        menuIcon.classList.remove('ph-x');
+                        menuIcon.classList.add('ph-list');
+                    }
+                };
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    if (isOpen) {
+                        closeMenu();
+                    } else {
+                        mobileMenu.classList.remove('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                        if (menuIcon) {
+                            menuIcon.classList.remove('ph-list');
+                            menuIcon.classList.add('ph-x');
+                        }
+                    }
+                });
+                mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+                // Close when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.classList.contains('hidden') &&
+                        !mobileMenu.contains(e.target) &&
+                        !menuBtn.contains(e.target)) {
+                        closeMenu();
+                    }
+                });
+                // Close on Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) closeMenu();
+                });
+                // Close when resizing to desktop
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 1024) closeMenu();
+                });
+            }
+
+
+            // --- Countdown Timer Logic ---
+            // Set date to August 15, 2026 10:00:00
+            const countDownDate = new Date("Aug 15, 2026 10:00:00").getTime();
+
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "<div class='text-2xl font-serif text-emerald-900'>The Celebration Has Begun!</div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Format with leading zeros
+                document.getElementById("days").innerHTML = days < 10 ? '0' + days : days;
+                document.getElementById("hours").innerHTML = hours < 10 ? '0' + hours : hours;
+                document.getElementById("minutes").innerHTML = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById("seconds").innerHTML = seconds < 10 ? '0' + seconds : seconds;
+            }, 1000);
+
+
+            // --- Blessings Wall Logic ---
+            const blessForm = document.getElementById('blessForm');
+            const blessWall = document.getElementById('blessWall');
+            const seed = [
+                { n: 'Auntie Khadeeja', r: 'Family', m: 'May Allah fill your home with sakinah, mawaddah, and rahmah. Mabrook!' },
+                { n: 'Yusuf', r: 'Friend', m: 'So happy for you both. May your journey be blessed and beautiful.' },
+                { n: 'Hala', r: 'Cousin', m: 'A match made in the heavens. May Allah grant you barakah in everything.' }
+            ];
+            const escapeHtml = (s) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            function paintBless() {
+                blessWall.innerHTML = seed.map(b => `
+                    <div class="bg-white rounded-2xl p-5 border border-emerald-900/10 shadow-sm shadow-emerald-900/5">
+                        <i class="ph-fill ph-quotes text-gold-500 text-2xl mb-2 inline-block"></i>
+                        <p class="font-serif italic text-emerald-900/90 leading-relaxed">"${escapeHtml(b.m)}"</p>
+                        <div class="mt-3 pt-3 border-t border-emerald-900/10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-emerald-700/70 font-semibold">
+                            <span>${escapeHtml(b.n)}</span><span>${escapeHtml(b.r)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            paintBless();
+            if (blessForm) {
+                blessForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const inputs = blessForm.querySelectorAll('input');
+                    const textarea = blessForm.querySelector('textarea');
+                    const m = (textarea.value || '').trim();
+                    const n = (inputs[0].value || 'A friend').trim();
+                    const r = (inputs[1].value || 'Friend').trim();
+                    if (!m) return;
+                    seed.unshift({ n, r, m });
+                    paintBless();
+                    blessForm.reset();
+                    blessWall.firstElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
